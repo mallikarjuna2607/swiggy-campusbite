@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy CampusBite — Smart Food. Student Budgets. Happier Campuses.</title>
+  <meta name="description" content="Swiggy CampusBite is an AI-powered smart food ecosystem for college students featuring budget-friendly meal recommendations, group ordering, exclusive student offers, smart discovery, and scheduled campus deliveries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FC8019'/%3E%3Cpath d='M32 14c-8.8 0-16 6.8-16 15.2 0 11.4 16 22.8 16 22.8s16-11.4 16-22.8C48 20.8 40.8 14 32 14zm0 21.2a6 6 0 1 1 0-12 6 6 0 0 1 0 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand" aria-label="Swiggy CampusBite Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3C11.9 3 7 7.7 7 13.5C7 21.4 18 32.5 18 32.5C18 32.5 29 21.4 29 13.5C29 7.7 24.1 3 18 3Z" fill="white"/>
+              <path d="M18 8.5C15.1 8.5 12.8 10.7 12.8 13.5C12.8 16.3 15.1 18.5 18 18.5C20.9 18.5 23.2 16.3 23.2 13.5C23.2 10.7 20.9 8.5 18 8.5Z" fill="#FC8019"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Swiggy <span class="accent">CampusBite</span></strong>
+            <small>Student Smart Food</small>
+          </span>
+        </a>
+
+        <div class="campus-picker" id="campusPicker">
+          <button type="button" class="campus-btn" id="campusBtn" aria-haspopup="listbox" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="campus-btn-text">
+              <strong id="selectedCampusName">IIT Bombay • Powai</strong>
+              <small id="selectedDropPoint">Hostel Gate 2</small>
+            </span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="campus-menu" id="campusMenu" role="listbox" aria-label="Select campus"></div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#ai-picker">AI Picker</a>
+        <a href="#deals">Deals</a>
+        <a href="#discover">Discover</a>
+        <a href="#group-order">Group Order</a>
+        <a href="#schedule">Schedule</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill wallet-pill" id="walletBtn" title="CampusBite Cashback Balance">
+          <span class="dot"></span>
+          <span id="walletAmount">₹85</span>
+          <small>cashback</small>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="cart-btn-label">Cart</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="sparkle">✦</span>
+            AI-Powered Student Food Ecosystem
+          </div>
+          <h1>
+            Smart Food.<br />
+            <span class="gradient-text">Student Budgets.</span><br />
+            Happier Campuses.
+          </h1>
+          <p class="hero-lead">
+            Find affordable meals matched by AI to your budget, split delivery fees down to ₹0 with hostel group orders, unlock verified student offers, and schedule drops between classes.
+          </p>
+
+          <div class="hero-search-bar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="heroSearchInput" placeholder="Search biryani, momos, rolls, noodles, or budget (e.g. under 120)..." autocomplete="off" />
+            <button type="button" class="btn btn-primary btn-sm" id="heroSearchBtn">Explore</button>
+          </div>
+
+          <div class="quick-filter-row" aria-label="Quick meal filters">
+            <button type="button" class="chip-pill" data-quick="under99">Under ₹99</button>
+            <button type="button" class="chip-pill" data-quick="under149">Under ₹149</button>
+            <button type="button" class="chip-pill" data-quick="high-protein">High Protein</button>
+            <button type="button" class="chip-pill" data-quick="late-night">Late Night</button>
+            <button type="button" class="chip-pill" data-quick="veg">Pure Veg</button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#ai-picker" class="btn btn-primary btn-lg">
+              <span>Ask AI Meal Picker</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#group-order" class="btn btn-outline btn-lg">Start Group Order</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>120+</strong>
+              <span>Campus spots</span>
+            </div>
+            <div class="stat">
+              <strong>Up to 45%</strong>
+              <span>Student savings</span>
+            </div>
+            <div class="stat">
+              <strong>₹0</strong>
+              <span>Squad delivery</span>
+            </div>
+            <div class="stat">
+              <strong>18 min</strong>
+              <span>Avg hostel drop</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-frame">
+            <img src="assets/hero-campus.jpg" alt="College students enjoying affordable Swiggy CampusBite meals together" class="hero-photo" />
+            <div class="hero-photo-overlay"></div>
+
+            <div class="floating-card fc-top">
+              <div class="fc-icon orange">✦</div>
+              <div>
+                <small>AI Budget Match • 96%</small>
+                <strong>Paneer Roll Combo • ₹119</strong>
+              </div>
+            </div>
+
+            <div class="floating-card fc-bottom">
+              <div class="fc-avatars" aria-hidden="true">
+                <span>A</span><span>P</span><span>R</span><span>+1</span>
+              </div>
+              <div>
+                <small>Hostel Block B • Room #CB-408</small>
+                <strong>₹0 Delivery • Saving ₹140 total</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exclusive Student Deals Strip -->
+    <section class="deals-section" id="deals">
+      <div class="container">
+        <div class="section-head compact">
+          <div>
+            <span class="section-tag">Student-Only Offers</span>
+            <h2>Verified Campus Deals</h2>
+          </div>
+          <p class="section-sub">Tap any offer to copy &amp; auto-apply directly to your cart.</p>
+        </div>
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- AI Meal Recommender Section -->
+    <section class="ai-section" id="ai-picker">
+      <div class="container">
+        <div class="ai-shell">
+          <div class="ai-panel-controls">
+            <div class="ai-badge">
+              <span class="pulse-dot"></span>
+              CampusBite AI Engine
+            </div>
+            <h2>Not sure what fits your budget? Let AI pick.</h2>
+            <p class="ai-desc">
+              Tell us your budget, craving, dietary preference, and priority — we rank the highest-value campus meals including live student coupons.
+            </p>
+
+            <form class="ai-prompt-box" id="aiPromptForm">
+              <input type="text" id="aiPromptInput" placeholder='Try: "spicy dinner under 140 high protein" or "sweet chai snack under 100"' autocomplete="off" />
+              <button type="submit" class="btn btn-dark btn-sm">Match</button>
+            </form>
+
+            <div class="ai-control-group">
+              <div class="control-label-row">
+                <label for="budgetSlider">Maximum Budget (after offers)</label>
+                <strong id="budgetValue" class="budget-readout">₹160</strong>
+              </div>
+              <input type="range" id="budgetSlider" min="70" max="300" step="10" value="160" />
+              <div class="range-ticks">
+                <span>₹70</span>
+                <span>₹130</span>
+                <span>₹200</span>
+                <span>₹300</span>
+              </div>
+            </div>
+
+            <div class="ai-control-group">
+              <span class="control-label">Craving / Mood</span>
+              <div class="toggle-pills" id="moodPills">
+                <button type="button" class="pill active" data-mood="any">Any Mood</button>
+                <button type="button" class="pill" data-mood="heavy">Heavy Meal</button>
+                <button type="button" class="pill" data-mood="quick">Quick Bite</button>
+                <button type="button" class="pill" data-mood="late-night">Late Night</button>
+                <button type="button" class="pill" data-mood="healthy">High Protein</button>
+              </div>
+            </div>
+
+            <div class="ai-control-row">
+              <div class="ai-control-group">
+                <span class="control-label">Diet</span>
+                <div class="toggle-pills" id="aiDietPills">
+                  <button type="button" class="pill active" data-diet="all">All</button>
+                  <button type="button" class="pill" data-diet="veg">Veg</button>
+                  <button type="button" class="pill" data-diet="non-veg">Non-Veg</button>
+                </div>
+              </div>
+              <div class="ai-control-group">
+                <label class="control-label" for="aiPriority">Optimize For</label>
+                <select id="aiPriority" class="select-input">
+                  <option value="value">Best Savings &amp; Value</option>
+                  <option value="fastest">Fastest Drop Time</option>
+                  <option value="rating">Highest Student Rating</option>
+                  <option value="group">Best for Group Sharing</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-panel-results">
+            <div class="ai-results-head">
+              <div>
+                <strong>Top AI Picks For You</strong>
+                <small id="aiSummaryText">Ranked for ₹160 budget • Best savings applied</small>
+              </div>
+              <button type="button" class="btn-ghost btn-sm" id="shuffleAiBtn">↻ Refresh picks</button>
+            </div>
+            <div class="ai-results-list" id="aiResultsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Food Discovery Section -->
+    <section class="discover-section" id="discover">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Smart Discovery</span>
+            <h2>Popular Around Campus</h2>
+            <p class="section-sub">Curated hostel-friendly menus with transparent student pricing and real delivery times.</p>
+          </div>
+          <div class="discover-controls">
+            <div class="segmented" id="dietFilter" role="group" aria-label="Dietary filter">
+              <button type="button" class="seg-btn active" data-diet="all">All</button>
+              <button type="button" class="seg-btn" data-diet="veg"><span class="veg-dot"></span> Veg</button>
+              <button type="button" class="seg-btn" data-diet="non-veg"><span class="nonveg-dot"></span> Non-Veg</button>
+            </div>
+            <select id="sortSelect" class="select-input" aria-label="Sort meals">
+              <option value="ai">Sort: AI Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="rating">Highest Rated</option>
+              <option value="eta">Fastest Drop</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-strip" id="categoryStrip" role="tablist" aria-label="Meal categories"></div>
+
+        <div class="meals-grid" id="mealsGrid"></div>
+        <div class="empty-state hidden" id="mealsEmptyState">
+          <div class="empty-icon">🍽️</div>
+          <h3>No meals match those filters</h3>
+          <p>Try widening your search or switching back to All categories.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Group Ordering Room -->
+    <section class="group-section" id="group-order">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Hostel Squad Mode</span>
+            <h2>Group Ordering &amp; Split Bill</h2>
+            <p class="section-sub">Combine orders with friends in your hostel or project team to unlock ₹0 delivery and instant bill splitting.</p>
+          </div>
+          <div class="room-code-pill">
+            <span>Active Room:</span>
+            <strong id="roomCodeLabel">#CB-408</strong>
+            <button type="button" class="btn-link" id="copyRoomLinkBtn">Copy invite link</button>
+          </div>
+        </div>
+
+        <div class="group-grid">
+          <div class="group-card squad-card">
+            <div class="group-card-head">
+              <div>
+                <h3>Hostel Block B Squad</h3>
+                <small id="squadSubtitle">4 friends joined • ₹0 delivery unlocked!</small>
+              </div>
+              <span class="status-pill green" id="deliveryTierBadge">FREE DELIVERY</span>
+            </div>
+
+            <div class="delivery-progress">
+              <div class="progress-labels">
+                <span>Delivery fee drops as friends join</span>
+                <strong id="feeProgressText">₹35 → ₹0 / person</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="groupProgressFill" style="width: 100%"></div>
+              </div>
+              <div class="progress-steps">
+                <span>1 friend (₹35)</span>
+                <span>2 friends (₹12)</span>
+                <span class="active">3+ friends (₹0 FREE)</span>
+              </div>
+            </div>
+
+            <div class="squad-list" id="squadList"></div>
+
+            <form class="add-friend-form" id="addFriendForm">
+              <input type="text" id="friendNameInput" placeholder="Friend's name (e.g. Kabir)" maxlength="22" required />
+              <select id="friendMealSelect" aria-label="Select meal for friend"></select>
+              <button type="submit" class="btn btn-primary btn-sm">+ Add Friend</button>
+            </form>
+          </div>
+
+          <div class="group-card split-card">
+            <h3>Live Bill Split Summary</h3>
+            <p class="split-note">Each student sees their exact share — no awkward spreadsheet math.</p>
+
+            <div class="split-breakdown" id="splitBreakdown"></div>
+
+            <div class="split-savings-banner" id="splitSavingsBanner">
+              <span>🎉</span>
+              <div>
+                <strong>Squad saves <span id="squadTotalSavings">₹195</span> together</strong>
+                <small>Shared delivery fee + campus combo discounts applied</small>
+              </div>
+            </div>
+
+            <div class="split-actions">
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="placeGroupOrderBtn">
+                Place Group Order (<span id="groupOrderTotalBtn">₹0</span>)
+              </button>
+              <button type="button" class="btn btn-outline btn-block" id="syncGroupToCartBtn">
+                Copy My Share to Personal Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scheduled Campus Deliveries -->
+    <section class="schedule-section" id="schedule">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Zero Missed Lectures</span>
+            <h2>Schedule Campus Deliveries</h2>
+            <p class="section-sub">Pre-book food around your class timetable, lab hours, or hostel curfew. Runners arrive right on time.</p>
+          </div>
+          <div class="selected-slot-banner">
+            <small>Selected Drop Slot</small>
+            <strong id="selectedSlotBanner">ASAP • 18 min</strong>
+          </div>
+        </div>
+
+        <div class="schedule-grid" id="scheduleGrid"></div>
+
+        <div class="drop-point-bar">
+          <span class="drop-label">Choose campus pickup gate:</span>
+          <div class="drop-chips" id="dropPointChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Brief & Expected Impact -->
+    <section class="impact-section" id="impact">
+      <div class="container">
+        <div class="impact-box">
+          <div class="impact-copy">
+            <span class="section-tag light">Why Swiggy CampusBite</span>
+            <h2>Built for student budgets. Designed for Swiggy scale.</h2>
+            <p>
+              Swiggy CampusBite transforms the college food experience by bringing affordable meals, AI-powered recommendations, group ordering, and exclusive campus deals together in one smart platform.
+            </p>
+            <div class="impact-quote">
+              “To make food ordering affordable, convenient and personalized for college students while helping Swiggy increase student engagement, order frequency, customer loyalty and restaurant partnerships.”
+            </div>
+          </div>
+
+          <div class="impact-cards">
+            <div class="impact-card">
+              <span class="ic-num">01</span>
+              <h3>Affordable Food Options</h3>
+              <p>Student-first combos under ₹99–₹149 paired with AI deal stacking so budgets stretch further every semester.</p>
+            </div>
+            <div class="impact-card">
+              <span class="ic-num">02</span>
+              <h3>Increased Group Orders</h3>
+              <p>Collaborative hostel rooms and live split bills turn solo cravings into larger, lower-fee squad baskets.</p>
+            </div>
+            <div class="impact-card">
+              <span class="ic-num">03</span>
+              <h3>Better Restaurant Reach</h3>
+              <p>Neighborhood kitchens and campus canteens gain predictable scheduled demand and higher visibility.</p>
+            </div>
+            <div class="impact-card">
+              <span class="ic-num">04</span>
+              <h3>Loyalty &amp; New Growth</h3>
+              <p>Habit-forming daily drops, cashback streaks, and campus partnerships drive long-term student retention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 3C11.9 3 7 7.7 7 13.5C7 21.4 18 32.5 18 32.5C18 32.5 29 21.4 29 13.5C29 7.7 24.1 3 18 3Z" fill="white"/>
+              <path d="M18 8.5C15.1 8.5 12.8 10.7 12.8 13.5C12.8 16.3 15.1 18.5 18 18.5C20.9 18.5 23.2 16.3 23.2 13.5C23.2 10.7 20.9 8.5 18 8.5Z" fill="#FC8019"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Swiggy <span class="accent">CampusBite</span></strong>
+            <small>Smart Food. Student Budgets. Happier Campuses.</small>
+          </span>
+        </div>
+        <p class="footer-note">Interactive concept prototype built around the Swiggy CampusBite project brief. All prices, restaurants, and student orders are sample data for demonstration.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#ai-picker">AI Meal Picker</a>
+        <a href="#deals">Student Deals</a>
+        <a href="#discover">Discover Food</a>
+        <a href="#group-order">Group Ordering</a>
+        <a href="#schedule">Scheduled Drops</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Cart" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2>Your Campus Cart</h2>
+        <small id="cartDropMeta">IIT Bombay • Hostel Gate 2 • ASAP</small>
+      </div>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerBody">
+      <div class="cart-empty" id="cartEmptyState">
+        <div class="empty-icon">🛍️</div>
+        <h3>Your cart is hungry</h3>
+        <p>Add an AI-recommended combo or browse campus favorites under ₹149.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="cartBrowseBtn">Browse Meals</button>
+      </div>
+
+      <div id="cartFilledContent" class="hidden">
+        <div class="cart-items-list" id="cartItemsList"></div>
+
+        <div class="cart-coupon-box">
+          <div class="coupon-input-row">
+            <input type="text" id="couponInput" placeholder="Enter coupon (e.g. CAMPUS50)" autocomplete="off" />
+            <button type="button" class="btn btn-dark btn-sm" id="applyCouponBtn">Apply</button>
+          </div>
+          <div class="applied-coupon-tag hidden" id="appliedCouponTag">
+            <span id="appliedCouponText"></span>
+            <button type="button" id="removeCouponBtn" aria-label="Remove coupon">Remove</button>
+          </div>
+          <small class="coupon-feedback" id="couponFeedback"></small>
+        </div>
+
+        <label class="wallet-toggle">
+          <input type="checkbox" id="useWalletCheckbox" />
+          <span>Use CampusBite Cashback (<strong id="walletToggleAmt">₹85</strong> available)</span>
+        </label>
+
+        <div class="bill-summary" id="billSummary"></div>
+      </div>
+    </div>
+
+    <div class="drawer-foot hidden" id="cartFooter">
+      <div class="drawer-savings" id="drawerSavingsLine">You save ₹0 on this order!</div>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="checkoutBtn">
+        Place Campus Order • <span id="checkoutTotal">₹0</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Live Order Tracking Modal -->
+  <div class="modal-backdrop hidden" id="trackerModal" role="dialog" aria-modal="true" aria-labelledby="trackerTitle">
+    <div class="modal-card">
+      <button type="button" class="close-btn modal-close" id="closeTrackerBtn" aria-label="Close tracker">✕</button>
+      <div class="tracker-head">
+        <span class="status-pill green" id="trackerStatusBadge">ORDER CONFIRMED</span>
+        <h2 id="trackerTitle">Heading to Hostel Gate 2!</h2>
+        <p id="trackerSubtitle">Order #CB-2026 • Estimated arrival in 18 mins</p>
+      </div>
+
+      <div class="tracker-timeline" id="trackerTimeline">
+        <div class="t-step active" data-step="0">
+          <span class="t-dot">1</span>
+          <div>
+            <strong>Order Confirmed</strong>
+            <small>Student coupon &amp; campus priority locked</small>
+          </div>
+        </div>
+        <div class="t-step" data-step="1">
+          <span class="t-dot">2</span>
+          <div>
+            <strong>Kitchen Preparing</strong>
+            <small>Freshly packed in insulated campus bag</small>
+          </div>
+        </div>
+        <div class="t-step" data-step="2">
+          <span class="t-dot">3</span>
+          <div>
+            <strong>Campus Runner On The Way</strong>
+            <small>Arjun K. picked up via EV scooter</small>
+          </div>
+        </div>
+        <div class="t-step" data-step="3">
+          <span class="t-dot">4</span>
+          <div>
+            <strong>Delivered at Gate</strong>
+            <small>Show code #CB-2026 to collect</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracker-meta-box" id="trackerMetaBox"></div>
+
+      <div class="tracker-actions">
+        <button type="button" class="btn btn-primary btn-block" id="trackerDoneBtn">Back to CampusBite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
